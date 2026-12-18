@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Amortizator · 6 Ամիս Երաշխիք</title>
+  <meta name="theme-color" content="#141414" />
+  <style>
+    :root { --bg:#f3f4f6; --card:#ffffff; --header:#141414; --accent:#FF6B00; --text:#111827; --muted:#6b7280; --border:#e5e7eb; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+    body { background:var(--bg); color:var(--text); min-height:100vh; padding-bottom:36px; }
+    header { background:var(--header); color:#fff; padding:14px 16px; position:sticky; top:0; z-index:20; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .logo-circle { width:42px; height:42px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; }
+    .lang-pill { display:flex; background:#26262a; border-radius:999px; padding:3px; }
+    .lang-btn { background:transparent; border:none; color:#d1d5db; font-size:11px; font-weight:800; padding:5px 8px; border-radius:999px; cursor:pointer; }
+    .lang-btn.active { background:var(--accent); color:#fff; }
+    .sub-strip { margin-top:10px; padding-top:10px; border-top:1px solid #26262a; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; color:#e5e7eb; }
+    .sub-strip a { color:#fff; text-decoration:none; font-weight:700; }
+    main { max-width:540px; margin:0 auto; padding:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:16px; margin-bottom:14px; }
+    h2 { font-size:17px; font-weight:900; margin-bottom:10px; }
+    label { display:block; font-size:12px; font-weight:700; color:#374151; margin-bottom:5px; }
+    input, textarea { width:100%; border:1px solid #d1d5db; border-radius:12px; padding:11px 13px; font-size:15px; margin-bottom:10px; outline:none; }
+    input:focus, textarea:focus { border-color:var(--accent); }
+    .btn { width:100%; background:var(--accent); color:#fff; border:none; border-radius:12px; padding:12px 14px; font-size:14px; font-weight:800; cursor:pointer; }
+    .result-box { display:none; margin-top:12px; background:#fff7ed; border:1px solid #fdba74; border-radius:14px; padding:14px; }
+    .dots { display:flex; gap:7px; margin:10px 0; align-items:center; }
+    .dot { width:16px; height:16px; border-radius:50%; background:#e5e7eb; }
+    .dot.filled { background:var(--accent); }
+    .msg { margin-top:8px; font-size:13px; font-weight:700; display:none; }
+    .msg.ok { display:block; color:#15803d; }
+    .msg.err { display:block; color:#b91c1c; }
+    .warranty-row { margin-top:10px; padding-top:10px; border-top:1px solid #fed7aa; font-size:13px; color:#7c2d12; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <div class="brand">
+        <div class="logo-circle">
+          <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="30" fill="#ffffff"/>
+            <path d="M12 36C12 20 22 10 32 7C42 10 52 20 52 36" stroke="#111827" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M24 44L41 20" stroke="#111827" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="43" cy="18" r="4" stroke="#111827" stroke-width="3.2" fill="#ffffff"/>
+            <circle cx="22" cy="46" r="4" stroke="#111827" stroke-width="3.2" fill="#ffffff"/>
+            <path d="M17 54L27 36L35 42L40 33L47 54Z" fill="#111827"/>
+          </svg>
+        </div>
+        <div>
+          <div style="font-size:15px;font-weight:900;">AMORTIZATOR</div>
+          <div style="font-size:11px;color:#ff9a4d;font-weight:800;" data-i18n="warranty">6 ԱՄԻՍ ԵՐԱՇԽԻՔ</div>
+        </div>
+      </div>
+      <div class="lang-pill">
+        <button class="lang-btn active" data-lang="hy">HY</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+    <div class="sub-strip">
+      <span data-i18n="addr">Առնո Բաբաջանյան 72</span>
+      <span><a href="tel:+37494751455">094 75 14 55</a> · <a href="tel:+37493751455">093 75 14 55</a></span>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2 data-i18n="bonusTitle">Բոնուս և 6 ամսվա երաշխիք</h2>
+      <label for="phoneInput" data-i18n="phoneLabel">Հեռախոսահամար</label>
+      <input id="phoneInput" type="tel" placeholder="094 75 14 55" />
+      <label for="plateInput" data-i18n="plateLabel">Մեքենայի համար (պետհամար)</label>
+      <input id="plateInput" type="text" placeholder="34 AA 111" style="text-transform:uppercase;" />
+      <button id="checkBtn" class="btn" data-i18n="checkBtn">Ստուգել</button>
+      <div id="checkMsg" class="msg"></div>
+
+      <div id="resultBox" class="result-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong id="rName" style="font-size:16px;">—</strong>
+          <span style="background:#141414;color:#ff9a4d;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;" data-i18n="warranty">6 ԱՄԻՍ ԵՐԱՇԽԻՔ</span>
+        </div>
+        <div id="rCar" style="font-size:13px;color:var(--muted);margin-top:2px;">—</div>
+        <div id="rDots" class="dots"></div>
+        <div id="rWarranty" class="warranty-row"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="bookTitle">Հերթագրում</h2>
+      <label for="bName" data-i18n="nameLabel">Անուն</label>
+      <input id="bName" type="text" placeholder="Արմեն" />
+      <label for="bPhone" data-i18n="phoneLabel">Հեռախոսահամար</label>
+      <input id="bPhone" type="tel" placeholder="094 00 00 00" />
+      <label for="bCar" data-i18n="carLabel">Մեքենա / Պետհամար</label>
+      <input id="bCar" type="text" placeholder="34 AA 111 · Mercedes-Benz E320" />
+      <label for="bNote" data-i18n="noteLabel">Նշում</label>
+      <textarea id="bNote" rows="2" placeholder="Ամորտիզատորների վերանորոգում..."></textarea>
+      <button id="bookBtn" class="btn" data-i18n="bookBtn">Ուղարկել հայտը</button>
+      <div id="bookMsg" class="msg"></div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc, collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCwmvzVgZI-KVdNn3zeGWW_hDm4eWfmy-k",
+      authDomain: "amortizator-bonus.firebaseapp.com",
+      projectId: "amortizator-bonus",
+      storageBucket: "amortizator-bonus.firebasestorage.app",
+      messagingSenderId: "568214060567",
+      appId: "1:568214060567:web:39a6062ba3c28e7e7ba652",
+      measurementId: "G-74CZJKE3VM"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const i18n = {
+      hy: {
+        warranty: "6 ԱՄԻՍ ԵՐԱՇԽԻՔ", addr: "Առնո Բաբաջանյան 72",
+        bonusTitle: "Բոնուս և 6 ամսվա երաշխիք", phoneLabel: "Հեռախոսահամար",
+        plateLabel: "Մեքենայի համար (պետհամար)", checkBtn: "Ստուգել",
+        bookTitle: "Հերթագրում", nameLabel: "Անուն", carLabel: "Մեքենա / Պետհամար",
+        noteLabel: "Նշում", bookBtn: "Ուղարկել հայտը",
+        needBoth: "Մուտքագրեք հեռախոսահամարը և մեքենայի համարը։",
+        notFound: "Տվյալներ չեն գտնվել։", mismatch: "Հեռախոսահամարը և մեքենայի համարը չեն համընկնում։",
+        ok: "Հայտն ուղարկվեց։", err: "Լրացրեք անունը և համարը։",
+        wActive: "Ակտիվ է 6 ամսվա երաշխիքային սպասարկում",
+        wUntil: " · Մինչև "
+      },
+      ru: {
+        warranty: "ГАРАНТИЯ 6 МЕСЯЦЕВ", addr: "Арно Бабаджанян 72",
+        bonusTitle: "Бонус и гарантия 6 месяцев", phoneLabel: "Телефон",
+        plateLabel: "Номер автомобиля", checkBtn: "Проверить",
+        bookTitle: "Запись", nameLabel: "Имя", carLabel: "Авто / Госномер",
+        noteLabel: "Комментарий", bookBtn: "Отправить",
+        needBoth: "Введите телефон и номер автомобиля.",
+        notFound: "Данные не найдены.", mismatch: "Телефон и номер автомобиля не совпадают.",
+        ok: "Заявка отправлена.", err: "Заполните имя и телефон.",
+        wActive: "Действует гарантия 6 месяцев",
+        wUntil: " · До "
+      },
+      en: {
+        warranty: "6 MONTHS WARRANTY", addr: "Arno Babajanyan 72",
+        bonusTitle: "Bonus & 6-Month Warranty", phoneLabel: "Phone",
+        plateLabel: "Car Plate Number", checkBtn: "Check",
+        bookTitle: "Booking", nameLabel: "Name", carLabel: "Car / Plate",
+        noteLabel: "Note", bookBtn: "Send Request",
+        needBoth: "Enter both phone number and car plate.",
+        notFound: "No record found.", mismatch: "Phone number and plate do not match.",
+        ok: "Request sent.", err: "Enter name and phone.",
+        wActive: "6-month warranty active",
+        wUntil: " · Until "
+      }
+    };
+
+    let lang = "hy";
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        lang = btn.dataset.lang;
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+        document.querySelectorAll("[data-i18n]").forEach(el => { if (i18n[lang][el.dataset.i18n]) el.textContent = i18n[lang][el.dataset.i18n]; });
+      });
+    });
+
+    const normPhone = p => (p || "").replace(/\D/g, "");
+    const normPlate = s => (s || "").toUpperCase().replace(/[^A-Z0-9\u0530-\u058F]/g, "");
+    const showMsg = (el, text, ok) => { el.textContent = text; el.className = "msg " + (ok ? "ok" : "err"); };
+
+    document.getElementById("checkBtn").onclick = async () => {
+      const phone = normPhone(document.getElementById("phoneInput").value);
+      const plate = normPlate(document.getElementById("plateInput").value);
+      const msg = document.getElementById("checkMsg");
+      const box = document.getElementById("resultBox");
+
+      if (!phone || !plate) {
+        box.style.display = "none";
+        showMsg(msg, i18n[lang].needBoth, false);
+        return;
+      }
+
+      try {
+        const snap = await getDoc(doc(db, "customers", phone));
+        if (!snap.exists()) {
+          box.style.display = "none";
+          showMsg(msg, i18n[lang].notFound, false);
+          return;
+        }
+        const d = snap.data();
+        const savedPlate = normPlate(d.car || "");
+        if (!savedPlate || !savedPlate.includes(plate)) {
+          box.style.display = "none";
+          showMsg(msg, i18n[lang].mismatch, false);
+          return;
+        }
+
+        msg.className = "msg";
+        const stamps = Math.min(5, Math.max(0, Number(d.stamps || 0)));
+        document.getElementById("rName").textContent = d.name || "—";
+        document.getElementById("rCar").textContent = `${d.phone || phone} · ${d.car || ""}`;
+        document.getElementById("rDots").innerHTML =
+          [1,2,3,4,5].map(i => `<span class="dot ${i <= stamps ? "filled" : ""}"></span>`).join("") +
+          `<strong style="margin-left:8px;">${stamps}/5</strong>`;
+
+        let warrantyText = i18n[lang].wActive;
+        const wSnap = await getDocs(query(collection(db, "warranties"), where("phoneNorm", "==", phone)));
+        if (!wSnap.empty) {
+          const w = wSnap.docs[0].data();
+          if (w.expiresAt) warrantyText = `${w.months || 6} ${i18n[lang].wUntil}${w.expiresAt}`;
+        }
+        document.getElementById("rWarranty").textContent = warrantyText;
+        box.style.display = "block";
+      } catch (e) {
+        box.style.display = "none";
+        showMsg(msg, e.message, false);
+      }
+    };
+
+    document.getElementById("bookBtn").onclick = async () => {
+      const name = document.getElementById("bName").value.trim();
+      const phone = document.getElementById("bPhone").value.trim();
+      const car = document.getElementById("bCar").value.trim();
+      const note = document.getElementById("bNote").value.trim();
+      const msg = document.getElementById("bookMsg");
+      if (!name || !phone) { showMsg(msg, i18n[lang].err, false); return; }
+      await addDoc(collection(db, "bookings"), {
+        name, phone, phoneNorm: normPhone(phone), car, note, status: "new", createdAt: serverTimestamp()
+      });
+      showMsg(msg, i18n[lang].ok, true);
+      document.getElementById("bName").value = "";
+      document.getElementById("bPhone").value = "";
+      document.getElementById("bCar").value = "";
+      document.getElementById("bNote").value = "";
+    };
+  </script>
+</body>
+</html>
