@@ -68,7 +68,7 @@
     }
     input:focus { border-color: var(--accent); }
     .pass-wrap { position: relative; }
-    .pass-wrap input { padding-right: 72px; }
+    .pass-wrap input { padding-right: 76px; }
     .pass-toggle {
       position: absolute; right: 10px; top: 9px; border: none; background: transparent;
       color: var(--muted); font-size: 12px; font-weight: 800; cursor: pointer; padding: 4px 6px;
@@ -196,7 +196,7 @@
       </div>
     </div>
     <div class="info-strip">
-      <span>Ամորտիզատորների վերանորոգում</span>
+      <span id="infoServiceText">Ամորտիզատորների վերանորոգում</span>
       <span>
         <a href="tel:+37494751455">094 75 14 55</a> · <a href="tel:+37493751455">093 75 14 55</a>
       </span>
@@ -206,11 +206,11 @@
 
   <main>
     <section id="loginCard" class="card">
-      <h2 style="font-size:18px;font-weight:900;margin-bottom:6px;">Մուտք վարպետի պանել</h2>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Մուտք գործեք Firebase հաշվով՝ տվյալները պահպանելու համար։</p>
-      <label for="emailInput">Email</label>
+      <h2 id="loginHeading" style="font-size:18px;font-weight:900;margin-bottom:6px;">Մուտք վարպետի պանել</h2>
+      <p id="loginDesc" style="font-size:13px;color:var(--muted);margin-bottom:12px;">Մուտք գործեք Firebase հաշվով՝ տվյալները պահպանելու համար։</p>
+      <label id="emailLabel" for="emailInput">Email</label>
       <input id="emailInput" type="email" placeholder="example@gmail.com" autocomplete="off" />
-      <label for="passInput">Գաղտնաբառ</label>
+      <label id="passLabel" for="passInput">Գաղտնաբառ</label>
       <div class="pass-wrap">
         <input id="passInput" type="password" placeholder="••••••••" autocomplete="current-password" />
         <button id="togglePassBtn" type="button" class="pass-toggle">Ցույց</button>
@@ -221,8 +221,8 @@
 
     <div id="dashboard" style="display:none;">
       <section id="panel-customers" class="panel active">
-        <h1>Հաճախորդներ</h1>
-        <p class="subtitle">Բոնուսային կլորակներ, վերանորոգում և 6 ամսվա երաշխիքի գրանցում</p>
+        <h1 id="custTitle">Հաճախորդներ</h1>
+        <p id="custSub" class="subtitle">Բոնուսային կլորակներ, վերանորոգում և 6 ամսվա երաշխիքի գրանցում</p>
         <button id="openAddBtn" type="button" class="btn" style="margin-bottom:12px;">+ Նոր հաճախորդ</button>
         <div class="search-box">
           <span class="search-icon">🔍</span>
@@ -232,18 +232,18 @@
       </section>
 
       <section id="panel-warranty" class="panel">
-        <h1>Երաշխիք (6 ամիս)</h1>
-        <p class="subtitle">Որոնիր մեքենան՝ տեսնելու երաշխիքը, երբ է արվել և ինչ գումար է վերցվել</p>
+        <h1 id="warTitle">Երաշխիք (6 ամիս)</h1>
+        <p id="warSub" class="subtitle">Որոնիր մեքենան՝ տեսնելու երաշխիքը, երբ է արվել և ինչ գումար է վերցվել</p>
         <div class="card">
-          <label for="wPhone">Հեռախոսահամար</label>
+          <label id="wPhoneLabel" for="wPhone">Հեռախոսահամար</label>
           <input id="wPhone" type="tel" placeholder="094 75 14 55" />
-          <label for="wCar">Մեքենա / Պետհամար</label>
+          <label id="wCarLabel" for="wCar">Մեքենա / Պետհամար</label>
           <input id="wCar" type="text" placeholder="34 AA 111 · Toyota Camry" />
-          <label for="wPrice">Գումար (֏ · ըստ ցանկության)</label>
+          <label id="wPriceLabel" for="wPrice">Գումար (֏ · ըստ ցանկության)</label>
           <input id="wPrice" type="number" min="0" step="100" placeholder="Օր. 25000" />
-          <label for="wNote">Կատարված աշխատանք</label>
+          <label id="wNoteLabel" for="wNote">Կատարված աշխատանք</label>
           <input id="wNote" type="text" placeholder="Օր. 2 դիմացի ամորտիզատոր" />
-          <label for="wMonths">Երաշխիք (ամիս)</label>
+          <label id="wMonthsLabel" for="wMonths">Երաշխիք (ամիս)</label>
           <input id="wMonths" type="number" value="6" min="1" max="24" />
           <button id="saveWarrantyBtn" type="button" class="btn btn-full">Գրանցել երաշխիք</button>
           <div id="wMsg" class="msg"></div>
@@ -256,10 +256,10 @@
       </section>
 
       <section id="panel-history" class="panel">
-        <h1>Պատմություն</h1>
-        <p class="subtitle">Բոլոր մեքենաների գրանցված աշխատանքները, օրերն ու գումարները</p>
+        <h1 id="histTitle">Պատմություն</h1>
+        <p id="histSub" class="subtitle">Բոլոր մեքենաների գրանցված աշխատանքները, օրերն ու գումարները</p>
         <div class="total-box">
-          <span>Ընդամենը վերցված գումար</span>
+          <span id="histTotalLabel">Ընդամենը վերցված գումար</span>
           <span id="historyTotal" class="total-val">0 ֏</span>
         </div>
         <div class="search-box">
@@ -272,10 +272,10 @@
       </section>
 
       <section id="panel-archive" class="panel">
-        <h1>Արխիվ</h1>
-        <p class="subtitle">Հերթագրման հայտեր</p>
+        <h1 id="archTitle">Արխիվ</h1>
+        <p id="archSub" class="subtitle">Հերթագրման հայտեր</p>
         <div class="card">
-          <h3 style="font-size:15px;font-weight:900;margin-bottom:10px;">Հերթագրման հայտեր</h3>
+          <h3 id="archHeading" style="font-size:15px;font-weight:900;margin-bottom:10px;">Հերթագրման հայտեր</h3>
           <div id="bookingsList"></div>
         </div>
       </section>
@@ -284,14 +284,14 @@
 
   <div id="customerModal" class="modal-backdrop">
     <div class="modal">
-      <h3 style="font-size:17px;font-weight:900;margin-bottom:12px;">Հաճախորդի քարտ</h3>
-      <label for="mName">Անուն</label>
+      <h3 id="mTitle" style="font-size:17px;font-weight:900;margin-bottom:12px;">Հաճախորդի քարտ</h3>
+      <label id="mNameLabel" for="mName">Անուն</label>
       <input id="mName" type="text" placeholder="Արման" />
-      <label for="mPhone">Հեռախոսահամար</label>
+      <label id="mPhoneLabel" for="mPhone">Հեռախոսահամար</label>
       <input id="mPhone" type="tel" placeholder="091 11 22 33" />
-      <label for="mCar">Մեքենա / Պետհամար</label>
+      <label id="mCarLabel" for="mCar">Մեքենա / Պետհամար</label>
       <input id="mCar" type="text" placeholder="34 AA 111 · Toyota Camry 2017" />
-      <label for="mStamps">Բոնուս (0-5)</label>
+      <label id="mStampsLabel" for="mStamps">Բոնուս (0-5)</label>
       <input id="mStamps" type="number" min="0" max="5" value="0" />
       <div style="display:flex;gap:8px;">
         <button id="saveCustomerBtn" type="button" class="btn btn-full">Պահպանել</button>
@@ -302,15 +302,15 @@
 
   <div id="jobModal" class="modal-backdrop">
     <div class="modal">
-      <h3 style="font-size:17px;font-weight:900;margin-bottom:4px;">Կատարված աշխատանքի գրանցում</h3>
+      <h3 id="jTitle" style="font-size:17px;font-weight:900;margin-bottom:4px;">Կատարված աշխատանքի գրանցում</h3>
       <div id="jobCustomerInfo" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;"></div>
-      <label for="jPrice">Արժեք / Գումար (֏)</label>
+      <label id="jPriceLabel" for="jPrice">Արժեք / Գումար (֏)</label>
       <input id="jPrice" type="number" min="0" step="100" placeholder="Օր. 25000" />
-      <label for="jNote">Կատարված աշխատանք (նկարագրություն)</label>
+      <label id="jNoteLabel" for="jNote">Կատարված աշխատանք (նկարագրություն)</label>
       <input id="jNote" type="text" placeholder="Օր. 2 դիմացի ամորտիզատոր, ազոտի լիցքավորում" />
       <label class="check-row">
         <input id="jAddStamp" type="checkbox" checked />
-        <span>Ավելացնել +1 բոնուսային կլորակ</span>
+        <span id="jAddStampLabel">Ավելացնել +1 բոնուսային կլորակ</span>
       </label>
       <div id="jobMsg" class="msg"></div>
       <div style="display:flex;gap:8px;margin-top:8px;">
@@ -323,29 +323,331 @@
   <nav id="bottomNav" class="bottom-nav">
     <button class="nav-btn active" type="button" data-tab="customers">
       <span>👥</span>
-      <span>Հաճախորդներ</span>
+      <span data-nav-label="customers">Հաճախորդներ</span>
     </button>
     <button class="nav-btn" type="button" data-tab="warranty">
       <span>🛡️</span>
-      <span>Երաշխիք</span>
+      <span data-nav-label="warranty">Երաշխիք</span>
     </button>
     <button class="nav-btn" type="button" data-tab="history">
       <span>🕒</span>
-      <span>Պատմություն</span>
+      <span data-nav-label="history">Պատմություն</span>
     </button>
     <button class="nav-btn" type="button" data-tab="archive">
       <span id="bookingBadge" class="badge-num">0</span>
       <span>📄</span>
-      <span>Արխիվ</span>
+      <span data-nav-label="archive">Արխիվ</span>
     </button>
   </nav>
 
   <script>
     (function () {
+      const I18N = {
+        hy: {
+          title: "Վարպետի Պանել · 6 Ամիս Երաշխիք",
+          brandTitle: "ՎԱՐՊԵՏԻ ՊԱՆԵԼ",
+          brandSub: "Առնո Բաբաջանյան 72 · <strong>6 ԱՄԻՍ ԵՐԱՇԽԻՔ</strong>",
+          infoService: "Ամորտիզատորների վերանորոգում",
+          warrantyChip: "6 ԱՄԻՍ ԵՐԱՇԽԻՔ",
+          loginHeading: "Մուտք վարպետի պանել",
+          loginDesc: "Մուտք գործեք Firebase հաշվով՝ տվյալները պահպանելու համար։",
+          emailLabel: "Email",
+          passLabel: "Գաղտնաբառ",
+          showPass: "Ցույց",
+          hidePass: "Թաքցնել",
+          loginBtn: "Մուտք գործել",
+          loggingIn: "Մուտք է լինում...",
+          navCustomers: "Հաճախորդներ",
+          navWarranty: "Երաշխիք",
+          navHistory: "Պատմություն",
+          navArchive: "Արխիվ",
+          custTitle: "Հաճախորդներ",
+          custSub: "Բոնուսային կլորակներ, վերանորոգում և 6 ամսվա երաշխիքի գրանցում",
+          addCustomer: "+ Նոր հաճախորդ",
+          searchCustomers: "Որոնել պետհամարով, մեքենայով, անունով կամ համարով",
+          noCustomers: "Հաճախորդներ չեն գտնվել։",
+          registeredAt: "Գրանցված՝",
+          badge6m: "6 Ամիս Երաշխիք",
+          addAmount: "+ Գումար",
+          deleteBtn: "Ջնջել",
+          historyBoxTitle: "Պատմություն",
+          totalLabel: "Ընդամենը՝",
+          warTitle: "Երաշխիք (6 ամիս)",
+          warSub: "Որոնիր մեքենան՝ տեսնելու երաշխիքը, երբ է արվել և ինչ գումար է վերցվել",
+          wPhoneLabel: "Հեռախոսահամար",
+          wCarLabel: "Մեքենա / Պետհամար",
+          wPriceLabel: "Գումար (֏ · ըստ ցանկության)",
+          wNoteLabel: "Կատարված աշխատանք",
+          wMonthsLabel: "Երաշխիք (ամիս)",
+          saveWarranty: "Գրանցել երաշխիք",
+          searchWarranty: "Որոնել մեքենայի պետհամարով կամ հեռախոսահամարով",
+          noWarranties: "Երաշխիքային գրառումներ չեն գտնվել։",
+          untilDate: "Մինչև",
+          monthsWarranty: "Ամիս Երաշխիք",
+          histTitle: "Պատմություն",
+          histSub: "Բոլոր մեքենաների գրանցված աշխատանքները, օրերն ու գումարները",
+          histTotalLabel: "Ընդամենը վերցված գումար",
+          searchHistory: "Որոնել պատմությունը պետհամարով, համարով կամ աշխատանքով",
+          noRecords: "Գրառումներ չեն գտնվել։",
+          archTitle: "Արխիվ",
+          archSub: "Հերթագրման հայտեր",
+          archHeading: "Հերթագրման հայտեր",
+          noBookings: "Հայտեր չկան։",
+          mTitle: "Հաճախորդի քարտ",
+          mNameLabel: "Անուն",
+          mPhoneLabel: "Հեռախոսահամար",
+          mCarLabel: "Մեքենա / Պետհամար",
+          mStampsLabel: "Բոնուս (0-5)",
+          saveBtn: "Պահպանել",
+          closeBtn: "Փակել",
+          jTitle: "Կատարված աշխատանքի գրանցում",
+          jPriceLabel: "Արժեք / Գումար (֏)",
+          jNoteLabel: "Կատարված աշխատանք (նկարագրություն)",
+          jAddStampLabel: "Ավելացնել +1 բոնուսային կլորակ",
+          saveJobBtn: "Գրանցել գումարը"
+        },
+        ru: {
+          title: "Панель Мастера · Гарантия 6 Месяцев",
+          brandTitle: "ПАНЕЛЬ МАСТЕРА",
+          brandSub: "Арно Бабаджаняна 72 · <strong>ГАРАНТИЯ 6 МЕСЯЦЕВ</strong>",
+          infoService: "Ремонт амортизаторов",
+          warrantyChip: "ГАРАНТИЯ 6 МЕСЯЦЕВ",
+          loginHeading: "Вход в панель мастера",
+          loginDesc: "Войдите через аккаунт Firebase для сохранения данных.",
+          emailLabel: "Email",
+          passLabel: "Пароль",
+          showPass: "Показать",
+          hidePass: "Скрыть",
+          loginBtn: "Войти",
+          loggingIn: "Вход...",
+          navCustomers: "Клиенты",
+          navWarranty: "Гарантия",
+          navHistory: "История",
+          navArchive: "Архив",
+          custTitle: "Клиенты",
+          custSub: "Бонусные штампы, ремонт и регистрация гарантии на 6 месяцев",
+          addCustomer: "+ Новый клиент",
+          searchCustomers: "Поиск по номеру авто, модели, имени или телефону",
+          noCustomers: "Клиенты не найдены.",
+          registeredAt: "Дата:",
+          badge6m: "Гарантия 6 мес.",
+          addAmount: "+ Сумма",
+          deleteBtn: "Удалить",
+          historyBoxTitle: "История",
+          totalLabel: "Итого:",
+          warTitle: "Гарантия (6 месяцев)",
+          warSub: "Найдите авто, чтобы увидеть гарантию, дату и сумму",
+          wPhoneLabel: "Телефон",
+          wCarLabel: "Авто / Госномер",
+          wPriceLabel: "Сумма (֏ · необязательно)",
+          wNoteLabel: "Выполненные работы",
+          wMonthsLabel: "Гарантия (месяцев)",
+          saveWarranty: "Сохранить гарантию",
+          searchWarranty: "Поиск по госномеру или телефону",
+          noWarranties: "Записи о гарантии не найдены.",
+          untilDate: "До",
+          monthsWarranty: "мес. Гарантия",
+          histTitle: "История",
+          histSub: "Все зарегистрированные работы, даты и суммы по авто",
+          histTotalLabel: "Всего получено",
+          searchHistory: "Поиск по истории: госномер, телефон или работа",
+          noRecords: "Записи не найдены.",
+          archTitle: "Архив",
+          archSub: "Заявки на запись",
+          archHeading: "Заявки на запись",
+          noBookings: "Заявок нет.",
+          mTitle: "Карточка клиента",
+          mNameLabel: "Имя",
+          mPhoneLabel: "Телефон",
+          mCarLabel: "Авто / Госномер",
+          mStampsLabel: "Бонус (0-5)",
+          saveBtn: "Сохранить",
+          closeBtn: "Закрыть",
+          jTitle: "Регистрация выполненных работ",
+          jPriceLabel: "Стоимость / Сумма (֏)",
+          jNoteLabel: "Выполненные работы (описание)",
+          jAddStampLabel: "Добавить +1 бонусный штамп",
+          saveJobBtn: "Сохранить сумму"
+        },
+        en: {
+          title: "Master Panel · 6-Month Warranty",
+          brandTitle: "MASTER PANEL",
+          brandSub: "Arno Babajanyan 72 · <strong>6-MONTH WARRANTY</strong>",
+          infoService: "Shock absorber repair",
+          warrantyChip: "6-MONTH WARRANTY",
+          loginHeading: "Master panel login",
+          loginDesc: "Sign in with your Firebase account to save data.",
+          emailLabel: "Email",
+          passLabel: "Password",
+          showPass: "Show",
+          hidePass: "Hide",
+          loginBtn: "Sign in",
+          loggingIn: "Signing in...",
+          navCustomers: "Customers",
+          navWarranty: "Warranty",
+          navHistory: "History",
+          navArchive: "Archive",
+          custTitle: "Customers",
+          custSub: "Bonus stamps, repairs, and 6-month warranty tracking",
+          addCustomer: "+ New customer",
+          searchCustomers: "Search by plate, car, name, or phone",
+          noCustomers: "No customers found.",
+          registeredAt: "Registered:",
+          badge6m: "6-Month Warranty",
+          addAmount: "+ Amount",
+          deleteBtn: "Delete",
+          historyBoxTitle: "History",
+          totalLabel: "Total:",
+          warTitle: "Warranty (6 months)",
+          warSub: "Search a car to see warranty status, date, and amount",
+          wPhoneLabel: "Phone number",
+          wCarLabel: "Car / License plate",
+          wPriceLabel: "Amount (֏ · optional)",
+          wNoteLabel: "Work performed",
+          wMonthsLabel: "Warranty (months)",
+          saveWarranty: "Save warranty",
+          searchWarranty: "Search by license plate or phone",
+          noWarranties: "No warranty records found.",
+          untilDate: "Until",
+          monthsWarranty: "mo. Warranty",
+          histTitle: "History",
+          histSub: "All recorded jobs, dates, and amounts across cars",
+          histTotalLabel: "Total collected",
+          searchHistory: "Search history by plate, phone, or work",
+          noRecords: "No records found.",
+          archTitle: "Archive",
+          archSub: "Booking requests",
+          archHeading: "Booking requests",
+          noBookings: "No booking requests.",
+          mTitle: "Customer card",
+          mNameLabel: "Name",
+          mPhoneLabel: "Phone number",
+          mCarLabel: "Car / License plate",
+          mStampsLabel: "Bonus (0-5)",
+          saveBtn: "Save",
+          closeBtn: "Close",
+          jTitle: "Log completed work",
+          jPriceLabel: "Price / Amount (֏)",
+          jNoteLabel: "Work performed (description)",
+          jAddStampLabel: "Add +1 bonus stamp",
+          saveJobBtn: "Save amount"
+        }
+      };
+
       const loginMsg = document.getElementById("loginMsg");
       const passInput = document.getElementById("passInput");
       const togglePassBtn = document.getElementById("togglePassBtn");
       const bottomNav = document.getElementById("bottomNav");
+
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function setPlaceholder(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.placeholder = val;
+      }
+
+      window.getAdminLang = function () {
+        return localStorage.getItem("admin_lang") || "hy";
+      };
+
+      window.getAdminT = function () {
+        return I18N[window.getAdminLang()] || I18N.hy;
+      };
+
+      window.escapeHtml = function (str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      };
+
+      function applyLang(lang) {
+        const safeLang = I18N[lang] ? lang : "hy";
+        const t = I18N[safeLang];
+        document.documentElement.lang = safeLang;
+        document.title = t.title;
+        localStorage.setItem("admin_lang", safeLang);
+
+        const brandTitle = document.querySelector(".brand-title");
+        if (brandTitle) brandTitle.textContent = t.brandTitle;
+        const brandSub = document.querySelector(".brand-sub");
+        if (brandSub) brandSub.innerHTML = t.brandSub;
+        const chip = document.querySelector(".warranty-chip");
+        if (chip) chip.textContent = t.warrantyChip;
+
+        setText("infoServiceText", t.infoService);
+        setText("loginHeading", t.loginHeading);
+        setText("loginDesc", t.loginDesc);
+        setText("emailLabel", t.emailLabel);
+        setText("passLabel", t.passLabel);
+        togglePassBtn.textContent = passInput.type === "password" ? t.showPass : t.hidePass;
+
+        const loginBtn = document.getElementById("loginBtn");
+        if (loginBtn && !loginBtn.disabled) loginBtn.textContent = t.loginBtn;
+
+        const navMap = {
+          customers: t.navCustomers,
+          warranty: t.navWarranty,
+          history: t.navHistory,
+          archive: t.navArchive
+        };
+        document.querySelectorAll("[data-nav-label]").forEach(function (el) {
+          const key = el.getAttribute("data-nav-label");
+          if (navMap[key]) el.textContent = navMap[key];
+        });
+
+        setText("custTitle", t.custTitle);
+        setText("custSub", t.custSub);
+        setText("openAddBtn", t.addCustomer);
+        setPlaceholder("searchInput", t.searchCustomers);
+
+        setText("warTitle", t.warTitle);
+        setText("warSub", t.warSub);
+        setText("wPhoneLabel", t.wPhoneLabel);
+        setText("wCarLabel", t.wCarLabel);
+        setText("wPriceLabel", t.wPriceLabel);
+        setText("wNoteLabel", t.wNoteLabel);
+        setText("wMonthsLabel", t.wMonthsLabel);
+        setText("saveWarrantyBtn", t.saveWarranty);
+        setPlaceholder("warrantySearchInput", t.searchWarranty);
+
+        setText("histTitle", t.histTitle);
+        setText("histSub", t.histSub);
+        setText("histTotalLabel", t.histTotalLabel);
+        setPlaceholder("historySearchInput", t.searchHistory);
+
+        setText("archTitle", t.archTitle);
+        setText("archSub", t.archSub);
+        setText("archHeading", t.archHeading);
+
+        setText("mTitle", t.mTitle);
+        setText("mNameLabel", t.mNameLabel);
+        setText("mPhoneLabel", t.mPhoneLabel);
+        setText("mCarLabel", t.mCarLabel);
+        setText("mStampsLabel", t.mStampsLabel);
+        setText("saveCustomerBtn", t.saveBtn);
+        setText("closeModalBtn", t.closeBtn);
+
+        setText("jTitle", t.jTitle);
+        setText("jPriceLabel", t.jPriceLabel);
+        setText("jNoteLabel", t.jNoteLabel);
+        setText("jAddStampLabel", t.jAddStampLabel);
+        setText("saveJobBtn", t.saveJobBtn);
+        setText("closeJobModalBtn", t.closeBtn);
+
+        document.querySelectorAll(".lang-btn").forEach(function (b) {
+          b.classList.toggle("active", b.dataset.lang === safeLang);
+        });
+
+        if (typeof window.rerenderAdminViews === "function") {
+          window.rerenderAdminViews();
+        }
+      }
 
       window.showAdminMsg = function (el, text, ok) {
         if (!el) return;
@@ -354,9 +656,10 @@
       };
 
       togglePassBtn.addEventListener("click", function () {
+        const t = window.getAdminT();
         const isPwd = passInput.type === "password";
         passInput.type = isPwd ? "text" : "password";
-        togglePassBtn.textContent = isPwd ? "Թաքցնել" : "Ցույց";
+        togglePassBtn.textContent = isPwd ? t.hidePass : t.showPass;
       });
 
       document.querySelectorAll(".nav-btn").forEach(function (btn) {
@@ -371,14 +674,15 @@
 
       document.querySelectorAll(".lang-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          document.querySelectorAll(".lang-btn").forEach(function (b) { b.classList.remove("active"); });
-          btn.classList.add("active");
+          applyLang(btn.dataset.lang);
         });
       });
 
+      applyLang(window.getAdminLang());
+
       window.addEventListener("error", function (ev) {
         if (!bottomNav.classList.contains("visible")) {
-          window.showAdminMsg(loginMsg, "Սկրիպտի սխալ՝ " + (ev.message || "անհայտ"), false);
+          window.showAdminMsg(loginMsg, "JS Error: " + (ev.message || "unknown"), false);
         }
       });
     })();
@@ -413,8 +717,10 @@
     let allCustomers = [];
     let allWarranties = [];
     let allJobs = [];
+    let allBookings = [];
     let activeJobCustomer = null;
 
+    const esc = window.escapeHtml;
     const norm = p => (p || "").replace(/\D/g, "");
     const tail8 = p => {
       const d = norm(p);
@@ -449,37 +755,40 @@
       if (!val) return "—";
       const d = typeof val?.toDate === "function" ? val.toDate() : new Date(val);
       if (isNaN(d.getTime())) return "—";
-      return d.toLocaleString("hy-AM", {
+      const lang = window.getAdminLang();
+      const locale = lang === "ru" ? "ru-RU" : lang === "en" ? "en-GB" : "hy-AM";
+      return d.toLocaleString(locale, {
         year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"
       });
     }
 
     async function handleLogin() {
+      const t = window.getAdminT();
       const email = document.getElementById("emailInput").value.trim();
       const password = passInput.value;
       loginMsg.className = "msg";
       if (!email || !password) {
-        window.showAdminMsg(loginMsg, "Մուտքագրեք Email-ը և գաղտնաբառը։", false);
+        window.showAdminMsg(loginMsg, "Email / Password", false);
         return;
       }
       loginBtn.disabled = true;
-      loginBtn.textContent = "Մուտք է լինում...";
+      loginBtn.textContent = t.loggingIn;
       try {
         await signInWithEmailAndPassword(auth, email, password);
       } catch (e) {
         const code = e?.code || "";
-        let text = e?.message || "Մուտքի սխալ։";
+        let text = e?.message || "Auth error";
         if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
-          text = "Սխալ Email կամ գաղտնաբառ։";
+          text = "Invalid email or password.";
         } else if (code === "auth/invalid-email") {
-          text = "Email-ի ձևաչափը սխալ է։";
+          text = "Invalid email format.";
         } else if (code === "auth/too-many-requests") {
-          text = "Չափազանց շատ փորձեր, փորձեք մի փոքր ուշ։";
+          text = "Too many attempts. Try again later.";
         }
         window.showAdminMsg(loginMsg, text, false);
       } finally {
         loginBtn.disabled = false;
-        loginBtn.textContent = "Մուտք գործել";
+        loginBtn.textContent = window.getAdminT().loginBtn;
       }
     }
 
@@ -523,7 +832,7 @@
         name, phone: phoneRaw, car, stamps, createdAt: serverTimestamp(), updatedAt: serverTimestamp()
       }, { merge: true });
       modal.classList.remove("open");
-      loadCustomers();
+      await loadCustomers();
     };
 
     const jobModal = document.getElementById("jobModal");
@@ -546,7 +855,7 @@
       const addStamp = document.getElementById("jAddStamp").checked;
       const msgEl = document.getElementById("jobMsg");
       if (!price || price <= 0) {
-        window.showAdminMsg(msgEl, "Մուտքագրեք գումարը (֏)։", false);
+        window.showAdminMsg(msgEl, "֏ > 0", false);
         return;
       }
       await addDoc(collection(db, "admin_jobs"), {
@@ -565,18 +874,19 @@
     };
 
     function renderHistoryHtml(phone, car) {
+      const t = window.getAdminT();
       const jobs = getJobsForRecord(phone, car);
       if (!jobs.length) return "";
       const sum = jobs.reduce((acc, j) => acc + Number(j.price || 0), 0);
       return `
         <div class="history-box">
           <div class="history-head">
-            <span>Պատմություն (${jobs.length})</span>
-            <span class="history-sum">Ընդամենը՝ ${sum.toLocaleString()} ֏</span>
+            <span>${esc(t.historyBoxTitle)} (${jobs.length})</span>
+            <span class="history-sum">${esc(t.totalLabel)} ${sum.toLocaleString()} ֏</span>
           </div>
           ${jobs.map(j => `
             <div class="history-item">
-              <span>${formatDateTime(j.createdAt)}${j.note ? " · " + j.note : ""}</span>
+              <span>${esc(formatDateTime(j.createdAt))}${j.note ? " · " + esc(j.note) : ""}</span>
               <strong>${Number(j.price || 0).toLocaleString()} ֏</strong>
             </div>
           `).join("")}
@@ -585,11 +895,12 @@
     }
 
     function renderCustomers() {
+      const t = window.getAdminT();
       const qText = document.getElementById("searchInput").value.trim();
       const list = document.getElementById("customersList");
       const filtered = allCustomers.filter(c => matchesQuery(qText, [c.name, c.phone, c.id, c.car]));
       if (!filtered.length) {
-        list.innerHTML = `<div class="card" style="color:var(--muted);">Հաճախորդներ չեն գտնվել։</div>`;
+        list.innerHTML = `<div class="card" style="color:var(--muted);">${esc(t.noCustomers)}</div>`;
         return;
       }
       list.innerHTML = "";
@@ -600,11 +911,11 @@
         div.innerHTML = `
           <div class="customer-top">
             <div>
-              <div class="customer-name">${c.name || "—"}</div>
-              <div class="customer-meta">${c.phone || c.id}${c.car ? " · " + c.car : ""}</div>
-              <div class="customer-date">Գրանցված՝ ${formatDateTime(c.createdAt || c.updatedAt)}</div>
+              <div class="customer-name">${esc(c.name || "—")}</div>
+              <div class="customer-meta">${esc(c.phone || c.id)}${c.car ? " · " + esc(c.car) : ""}</div>
+              <div class="customer-date">${esc(t.registeredAt)} ${esc(formatDateTime(c.createdAt || c.updatedAt))}</div>
             </div>
-            <span class="badge-6m">6 Ամիս Երաշխիք</span>
+            <span class="badge-6m">${esc(t.badge6m)}</span>
           </div>
           <div class="dots-row">
             ${[1,2,3,4,5].map(i => `<span class="dot ${i <= stamps ? "filled" : ""}"></span>`).join("")}
@@ -612,23 +923,23 @@
           </div>
           ${renderHistoryHtml(c.phone || c.id, c.car)}
           <div class="actions">
-            <button type="button" class="btn btn-sm btn-accent" data-job="1">+ Գումար</button>
+            <button type="button" class="btn btn-sm btn-accent" data-job="1">${esc(t.addAmount)}</button>
             <button type="button" class="btn btn-sm btn-light" data-add="1">+1</button>
             <button type="button" class="btn btn-sm btn-light" data-add="2">+2</button>
             <button type="button" class="btn btn-sm btn-dark" data-add="4">+4</button>
-            <button type="button" class="btn btn-sm btn-danger" data-del="1">Ջնջել</button>
+            <button type="button" class="btn btn-sm btn-danger" data-del="1">${esc(t.deleteBtn)}</button>
           </div>
         `;
         div.querySelector("[data-job]").onclick = () => openJobModal(c);
         div.querySelectorAll("[data-add]").forEach(b => {
           b.onclick = async () => {
             await setDoc(doc(db, "customers", c.id), { stamps: Math.min(5, stamps + Number(b.dataset.add)), updatedAt: serverTimestamp() }, { merge: true });
-            loadCustomers();
+            await loadCustomers();
           };
         });
         div.querySelector("[data-del]").onclick = async () => {
           await deleteDoc(doc(db, "customers", c.id));
-          loadCustomers();
+          await loadCustomers();
         };
         list.appendChild(div);
       });
@@ -637,9 +948,11 @@
     document.getElementById("searchInput").addEventListener("input", renderCustomers);
 
     async function loadCustomers() {
-      const snap = await getDocs(collection(db, "customers"));
-      allCustomers = [];
-      snap.forEach(d => allCustomers.push({ id: d.id, ...d.data() }));
+      try {
+        const snap = await getDocs(collection(db, "customers"));
+        allCustomers = [];
+        snap.forEach(d => allCustomers.push({ id: d.id, ...d.data() }));
+      } catch (_) {}
       renderCustomers();
     }
 
@@ -648,9 +961,9 @@
       const car = document.getElementById("wCar").value.trim();
       const price = Number(document.getElementById("wPrice").value || 0);
       const note = document.getElementById("wNote").value.trim();
-      const months = Number(document.getElementById("wMonths").value || 6);
+      const months = Math.max(1, Math.min(24, Number(document.getElementById("wMonths").value || 6)));
       const msg = document.getElementById("wMsg");
-      if (!phone && !car) { window.showAdminMsg(msg, "Գրիր համարը կամ մեքենան։", false); return; }
+      if (!phone && !car) { window.showAdminMsg(msg, "Phone / Car", false); return; }
       const expiresAt = new Date();
       expiresAt.setMonth(expiresAt.getMonth() + months);
       await addDoc(collection(db, "warranties"), {
@@ -658,10 +971,10 @@
       });
       if (price > 0) {
         await addDoc(collection(db, "admin_jobs"), {
-          phone, car, price, note: note || `${months} ամիս երաշխիքային գրանցում`, createdAt: serverTimestamp()
+          phone, car, price, note: note || `${months}M`, createdAt: serverTimestamp()
         });
       }
-      window.showAdminMsg(msg, "Երաշխիքը գրանցվեց։", true);
+      window.showAdminMsg(msg, "OK", true);
       document.getElementById("wPhone").value = "";
       document.getElementById("wCar").value = "";
       document.getElementById("wPrice").value = "";
@@ -670,11 +983,12 @@
     };
 
     function renderWarranties() {
+      const t = window.getAdminT();
       const qText = document.getElementById("warrantySearchInput").value.trim();
       const box = document.getElementById("warrantyList");
       const filtered = allWarranties.filter(w => matchesQuery(qText, [w.phone, w.phoneNorm, w.car, w.expiresAt]));
       if (!filtered.length) {
-        box.innerHTML = `<div class="card" style="color:var(--muted);">Երաշխիքային գրառումներ չեն գտնվել։</div>`;
+        box.innerHTML = `<div class="card" style="color:var(--muted);">${esc(t.noWarranties)}</div>`;
         return;
       }
       box.innerHTML = "";
@@ -684,20 +998,20 @@
         div.innerHTML = `
           <div class="customer-top">
             <div>
-              <div class="customer-name">${w.car || w.phone || "—"}</div>
-              <div class="customer-meta">${w.phone || ""}${w.expiresAt ? " · Մինչև " + w.expiresAt : ""}</div>
-              <div class="customer-date">Գրանցված՝ ${formatDateTime(w.createdAt)}</div>
+              <div class="customer-name">${esc(w.car || w.phone || "—")}</div>
+              <div class="customer-meta">${esc(w.phone || "")}${w.expiresAt ? " · " + esc(t.untilDate) + " " + esc(w.expiresAt) : ""}</div>
+              <div class="customer-date">${esc(t.registeredAt)} ${esc(formatDateTime(w.createdAt))}</div>
             </div>
-            <span class="badge-6m">${w.months || 6} Ամիս Երաշխիք</span>
+            <span class="badge-6m">${esc(String(w.months || 6))} ${esc(t.monthsWarranty)}</span>
           </div>
           ${renderHistoryHtml(w.phone || w.phoneNorm, w.car)}
           <div class="actions">
-            <button type="button" class="btn btn-sm btn-danger" data-del="1">Ջնջել</button>
+            <button type="button" class="btn btn-sm btn-danger" data-del="1">${esc(t.deleteBtn)}</button>
           </div>
         `;
         div.querySelector("[data-del]").onclick = async () => {
           await deleteDoc(doc(db, "warranties", w.id));
-          loadWarranties();
+          await loadWarranties();
         };
         box.appendChild(div);
       });
@@ -706,34 +1020,37 @@
     document.getElementById("warrantySearchInput").addEventListener("input", renderWarranties);
 
     async function loadWarranties() {
-      const snap = await getDocs(query(collection(db, "warranties"), orderBy("createdAt", "desc")));
-      allWarranties = [];
-      snap.forEach(d => allWarranties.push({ id: d.id, ...d.data() }));
+      try {
+        const snap = await getDocs(query(collection(db, "warranties"), orderBy("createdAt", "desc")));
+        allWarranties = [];
+        snap.forEach(d => allWarranties.push({ id: d.id, ...d.data() }));
+      } catch (_) {}
       renderWarranties();
     }
 
     function renderHistoryAll() {
+      const t = window.getAdminT();
       const qText = document.getElementById("historySearchInput").value.trim();
       const box = document.getElementById("historyAllList");
       const filtered = allJobs.filter(j => matchesQuery(qText, [j.car, j.name, j.phone, j.note, j.price]));
       const total = filtered.reduce((acc, j) => acc + Number(j.price || 0), 0);
       document.getElementById("historyTotal").textContent = `${total.toLocaleString()} ֏`;
-      box.innerHTML = filtered.length ? "" : `<div style="color:var(--muted);font-size:13px;">Գրառումներ չեն գտնվել։</div>`;
+      box.innerHTML = filtered.length ? "" : `<div style="color:var(--muted);font-size:13px;">${esc(t.noRecords)}</div>`;
       filtered.forEach(j => {
         const price = Number(j.price || 0);
         const row = document.createElement("div");
         row.className = "history-row";
         row.innerHTML = `
           <div>
-            <strong>${j.car || j.name || "—"}</strong>
+            <strong>${esc(j.car || j.name || "—")}</strong>
             <span class="history-price" style="margin-left:8px;">${price.toLocaleString()} ֏</span><br/>
-            <span style="font-size:12px;color:var(--muted);">${j.phone || ""}${j.note ? " · " + j.note : ""} · ${formatDateTime(j.createdAt)}</span>
+            <span style="font-size:12px;color:var(--muted);">${esc(j.phone || "")}${j.note ? " · " + esc(j.note) : ""} · ${esc(formatDateTime(j.createdAt))}</span>
           </div>
         `;
         const del = document.createElement("button");
         del.type = "button";
         del.className = "btn btn-sm btn-danger";
-        del.textContent = "Ջնջել";
+        del.textContent = t.deleteBtn;
         del.onclick = async () => { await deleteDoc(doc(db, "admin_jobs", j.id)); await loadJobs(); };
         row.appendChild(del);
         box.appendChild(row);
@@ -743,35 +1060,53 @@
     document.getElementById("historySearchInput").addEventListener("input", renderHistoryAll);
 
     async function loadJobs() {
-      const jSnap = await getDocs(query(collection(db, "admin_jobs"), orderBy("createdAt", "desc")));
-      allJobs = [];
-      jSnap.forEach(d => allJobs.push({ id: d.id, ...d.data() }));
+      try {
+        const jSnap = await getDocs(query(collection(db, "admin_jobs"), orderBy("createdAt", "desc")));
+        allJobs = [];
+        jSnap.forEach(d => allJobs.push({ id: d.id, ...d.data() }));
+      } catch (_) {}
       renderHistoryAll();
       renderWarranties();
       renderCustomers();
     }
 
-    async function loadBookings() {
+    function renderBookings() {
+      const t = window.getAdminT();
       const bBox = document.getElementById("bookingsList");
-      const bSnap = await getDocs(query(collection(db, "bookings"), orderBy("createdAt", "desc")));
       const badge = document.getElementById("bookingBadge");
-      badge.textContent = String(bSnap.size);
-      badge.classList.toggle("show", bSnap.size > 0);
-      bBox.innerHTML = bSnap.empty ? `<div style="color:var(--muted);font-size:13px;">Հայտեր չկան։</div>` : "";
-      bSnap.forEach(d => {
-        const b = d.data();
+      badge.textContent = String(allBookings.length);
+      badge.classList.toggle("show", allBookings.length > 0);
+      bBox.innerHTML = allBookings.length ? "" : `<div style="color:var(--muted);font-size:13px;">${esc(t.noBookings)}</div>`;
+      allBookings.forEach(item => {
+        const b = item.data;
         const row = document.createElement("div");
         row.style.cssText = "padding:10px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:8px;";
-        row.innerHTML = `<div><strong>${b.name || "—"}</strong> (${b.phone || ""})<br/><span style="font-size:12px;color:var(--muted);">${b.car || ""} ${b.note || ""} · ${formatDateTime(b.createdAt)}</span></div>`;
+        row.innerHTML = `<div><strong>${esc(b.name || "—")}</strong> (${esc(b.phone || "")})<br/><span style="font-size:12px;color:var(--muted);">${esc(b.car || "")} ${esc(b.note || "")} · ${esc(formatDateTime(b.createdAt))}</span></div>`;
         const del = document.createElement("button");
         del.type = "button";
         del.className = "btn btn-sm btn-danger";
-        del.textContent = "Ջնջել";
-        del.onclick = async () => { await deleteDoc(doc(db, "bookings", d.id)); loadBookings(); };
+        del.textContent = t.deleteBtn;
+        del.onclick = async () => { await deleteDoc(doc(db, "bookings", item.id)); await loadBookings(); };
         row.appendChild(del);
         bBox.appendChild(row);
       });
     }
+
+    async function loadBookings() {
+      try {
+        const bSnap = await getDocs(query(collection(db, "bookings"), orderBy("createdAt", "desc")));
+        allBookings = [];
+        bSnap.forEach(d => allBookings.push({ id: d.id, data: d.data() }));
+      } catch (_) {}
+      renderBookings();
+    }
+
+    window.rerenderAdminViews = function () {
+      renderBookings();
+      renderHistoryAll();
+      renderWarranties();
+      renderCustomers();
+    };
 
     async function loadAll() {
       await Promise.all([loadBookings(), loadJobs()]);
