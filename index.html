@@ -102,10 +102,13 @@
   <main>
     <section class="card">
       <h1 data-i18n="checkTitle">Բոնուս և 6 ամսվա երաշխիք</h1>
+
+      <label for="plateInput" data-i18n="plateLabel">Պետհամար</label>
+      <input id="plateInput" type="text" placeholder="Օր․ 34 AA 111" />
+
       <label for="phoneInput" data-i18n="phoneLabel">Հեռախոսահամար</label>
-      <input id="phoneInput" type="tel" placeholder="093271730" />
-      <label for="plateInput" data-i18n="plateLabel">Մեքենայի համար (պետհամար)</label>
-      <input id="plateInput" type="text" placeholder="34DC740" />
+      <input id="phoneInput" type="tel" placeholder="Օր․ 093 27 17 30" />
+
       <button id="checkBtn" class="btn" data-i18n="checkBtn">Ստուգել</button>
       <div id="checkMsg" class="msg"></div>
 
@@ -120,11 +123,11 @@
     <section class="card">
       <h2 style="font-size:17px;font-weight:900;margin-bottom:10px;" data-i18n="bookingTitle">Հերթագրում</h2>
       <label for="bName" data-i18n="nameLabel">Անուն</label>
-      <input id="bName" type="text" placeholder="Արմեն" />
+      <input id="bName" type="text" placeholder="Անուն" />
       <label for="bPhone" data-i18n="phoneLabel">Հեռախոսահամար</label>
       <input id="bPhone" type="tel" placeholder="094 00 00 00" />
-      <label for="bCar" data-i18n="carLabel">Մեքենա / Պետհամար</label>
-      <input id="bCar" type="text" placeholder="34 AA 111 · Mercedes-Benz E320" />
+      <label for="bCar" data-i18n="carLabel">Պետհամար / Մեքենա</label>
+      <input id="bCar" type="text" placeholder="34 AA 111 · Մեքենա" />
       <button id="bookBtn" class="btn" data-i18n="bookBtn">Գրանցվել</button>
       <div id="bookMsg" class="msg"></div>
     </section>
@@ -132,7 +135,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, getDoc, addDoc, collection, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, addDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCwmvzVgZI-KVdNn3zeGWW_hDm4eWfmy-k",
@@ -148,9 +151,42 @@
     const db = getFirestore(app);
 
     const i18n = {
-      hy: { addr: "Առնո Բաբաջանյան 72", warrantyChip: "6 ԱՄԻՍ ԵՐԱՇԽԻՔ", checkTitle: "Բոնուս և 6 ամսվա երաշխիք", phoneLabel: "Հեռախոսահամար", plateLabel: "Մեքենայի համար (պետհամար)", checkBtn: "Ստուգել", bookingTitle: "Հերթագրում", nameLabel: "Անուն", carLabel: "Մեքենա / Պետհամար", bookBtn: "Գրանցվել" },
-      ru: { addr: "Арно Бабаджанян 72", warrantyChip: "ГАРАНТИЯ 6 МЕСЯЦЕВ", checkTitle: "Бонус и гарантия 6 месяцев", phoneLabel: "Телефон", plateLabel: "Госномер авто", checkBtn: "Проверить", bookingTitle: "Запись", nameLabel: "Имя", carLabel: "Авто / Номер", bookBtn: "Записаться" },
-      en: { addr: "Arno Babajanyan 72", warrantyChip: "6 MONTHS WARRANTY", checkTitle: "Bonus & 6-Month Warranty", phoneLabel: "Phone Number", plateLabel: "Car Plate", checkBtn: "Check", bookingTitle: "Booking", nameLabel: "Name", carLabel: "Car / Plate", bookBtn: "Book" }
+      hy: {
+        addr: "Առնո Բաբաջանյան 72",
+        warrantyChip: "6 ԱՄԻՍ ԵՐԱՇԽԻՔ",
+        checkTitle: "Բոնուս և 6 ամսվա երաշխիք",
+        plateLabel: "Պետհամար",
+        phoneLabel: "Հեռախոսահամար",
+        checkBtn: "Ստուգել",
+        bookingTitle: "Հերթագրում",
+        nameLabel: "Անուն",
+        carLabel: "Պետհամար / Մեքենա",
+        bookBtn: "Գրանցվել"
+      },
+      ru: {
+        addr: "Арно Бабаджанян 72",
+        warrantyChip: "ГАРАНТИЯ 6 МЕСЯЦЕВ",
+        checkTitle: "Бонус и гарантия 6 месяцев",
+        plateLabel: "Госномер",
+        phoneLabel: "Телефон",
+        checkBtn: "Проверить",
+        bookingTitle: "Запись",
+        nameLabel: "Имя",
+        carLabel: "Госномер / Авто",
+        bookBtn: "Записаться"
+      },
+      en: {
+        addr: "Arno Babajanyan 72",
+        warrantyChip: "6 MONTHS WARRANTY",
+        checkTitle: "Bonus & 6-Month Warranty",
+        plateLabel: "License Plate",
+        phoneLabel: "Phone Number",
+        checkBtn: "Check",
+        bookingTitle: "Booking",
+        nameLabel: "Name",
+        carLabel: "License Plate / Car",
+        bookBtn: "Book"
+      }
     };
 
     let lang = "hy";
@@ -164,41 +200,90 @@
       });
     });
 
-    const norm = p => (p || "").replace(/\D/g, "");
+    const digitsOnly = p => (p || "").replace(/\D/g, "");
+    const tail8 = p => {
+      const d = digitsOnly(p);
+      return d.startsWith("374") && d.length > 8 ? d.slice(3) : d.slice(-8);
+    };
+    const normPlate = s => (s || "").toLowerCase().replace(/[^a-z0-9\u0561-\u0587]/gi, "");
     const showMsg = (el, text, ok) => { el.textContent = text; el.className = "msg " + (ok ? "ok" : "err"); };
 
     document.getElementById("checkBtn").addEventListener("click", async () => {
-      const phone = norm(document.getElementById("phoneInput").value);
-      const plate = document.getElementById("plateInput").value.trim().toLowerCase();
+      const rawPlate = document.getElementById("plateInput").value.trim();
+      const rawPhone = document.getElementById("phoneInput").value.trim();
+      const plate = normPlate(rawPlate);
+      const dPhone = digitsOnly(rawPhone);
+      const tPhone = tail8(rawPhone);
+
       const msg = document.getElementById("checkMsg");
       const box = document.getElementById("resultBox");
       box.classList.remove("show");
-      if (!phone) { showMsg(msg, "Մուտքագրեք հեռախոսահամարը։", false); return; }
+
+      if (!plate && !dPhone) {
+        showMsg(msg, "Մուտքագրեք պետհամարը կամ հեռախոսահամարը։", false);
+        return;
+      }
 
       try {
-        const snap = await getDoc(doc(db, "customers", phone));
-        if (!snap.exists()) { showMsg(msg, "Տվյալներ չեն գտնվել։", false); return; }
-        const c = snap.data();
-        if (plate && !(c.car || "").toLowerCase().includes(plate)) {
-          showMsg(msg, "Պետհամարը չի համընկնում։", false);
+        const [cSnap, wSnap] = await Promise.all([
+          getDocs(collection(db, "customers")),
+          getDocs(collection(db, "warranties"))
+        ]);
+
+        const customers = [];
+        cSnap.forEach(d => customers.push({ id: d.id, ...d.data() }));
+
+        const warranties = [];
+        wSnap.forEach(d => warranties.push({ id: d.id, ...d.data() }));
+
+        let foundCustomer = null;
+        let foundWarranties = [];
+
+        // 1. Առաջին հերթին որոնում ենք պետհամարով
+        if (plate) {
+          foundCustomer = customers.find(c => normPlate(c.car).includes(plate)) || null;
+          foundWarranties = warranties.filter(w => normPlate(w.car).includes(plate));
+        }
+
+        // 2. Եթե պետհամարով չգտնվեց (կամ պետհամար չի գրվել), որոնում ենք հեռախոսահամարով
+        if (!foundCustomer && dPhone) {
+          foundCustomer = customers.find(c => {
+            const docDigits = digitsOnly(c.id);
+            const fieldDigits = digitsOnly(c.phone || c.phoneNorm);
+            return (tPhone && (docDigits.endsWith(tPhone) || fieldDigits.endsWith(tPhone))) ||
+                   (docDigits === dPhone || fieldDigits === dPhone);
+          }) || null;
+        }
+
+        if (!foundWarranties.length && dPhone) {
+          foundWarranties = warranties.filter(w => {
+            const wd = digitsOnly(w.phoneNorm || w.phone);
+            return (tPhone && wd.endsWith(tPhone)) || wd === dPhone;
+          });
+        }
+
+        if (!foundCustomer && !foundWarranties.length) {
+          showMsg(msg, "Տվյալներ չեն գտնվել։", false);
           return;
         }
-        const stamps = Math.min(5, Math.max(0, Number(c.stamps || 0)));
-        document.getElementById("resName").textContent = c.name || phone;
-        document.getElementById("resCar").textContent = c.car || "";
-        document.getElementById("resDots").innerHTML = [1,2,3,4,5].map(i => `<span class="dot ${i <= stamps ? "filled" : ""}"></span>`).join("") + `<span style="font-weight:800;margin-left:8px;">${stamps} / 5</span>`;
 
-        const wSnap = await getDocs(query(collection(db, "warranties"), where("phoneNorm", "==", phone)));
-        const wItems = [];
-        wSnap.forEach(d => wItems.push(d.data()));
-        document.getElementById("resWarranty").textContent = wItems.length
-          ? `Երաշխիք՝ մինչև ${wItems[wItems.length - 1].expiresAt || ""}`
+        const stamps = foundCustomer ? Math.min(5, Math.max(0, Number(foundCustomer.stamps || 0))) : 0;
+        const lastW = foundWarranties.length ? foundWarranties[foundWarranties.length - 1] : null;
+
+        document.getElementById("resName").textContent = (foundCustomer && foundCustomer.name) || rawPlate || rawPhone;
+        document.getElementById("resCar").textContent = (foundCustomer && foundCustomer.car) || (lastW && lastW.car) || "";
+        document.getElementById("resDots").innerHTML =
+          [1,2,3,4,5].map(i => `<span class="dot ${i <= stamps ? "filled" : ""}"></span>`).join("") +
+          `<span style="font-weight:800;margin-left:8px;">${stamps} / 5</span>`;
+
+        document.getElementById("resWarranty").textContent = lastW
+          ? `Երաշխիք՝ մինչև ${lastW.expiresAt || ""}`
           : "6 ամսվա երաշխիքի գրանցում չի գտնվել։";
 
         msg.className = "msg";
         box.classList.add("show");
       } catch (e) {
-        showMsg(msg, e.message, false);
+        showMsg(msg, "Սխալ՝ " + e.message, false);
       }
     });
 
@@ -207,7 +292,7 @@
       const phone = document.getElementById("bPhone").value.trim();
       const car = document.getElementById("bCar").value.trim();
       const msg = document.getElementById("bookMsg");
-      if (!phone) { showMsg(msg, "Մուտքագրեք հեռախոսահամարը։", false); return; }
+      if (!phone && !car) { showMsg(msg, "Մուտքագրեք հեռախոսահամարը կամ պետհամարը։", false); return; }
       try {
         await addDoc(collection(db, "bookings"), { name, phone, car, createdAt: serverTimestamp() });
         showMsg(msg, "Հայտն ուղարկվեց։", true);
@@ -215,7 +300,7 @@
         document.getElementById("bPhone").value = "";
         document.getElementById("bCar").value = "";
       } catch (e) {
-        showMsg(msg, e.message, false);
+        showMsg(msg, "Սխալ՝ " + e.message, false);
       }
     });
   </script>
