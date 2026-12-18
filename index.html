@@ -104,10 +104,10 @@
       <h1 data-i18n="checkTitle">Բոնուս և 6 ամսվա երաշխիք</h1>
 
       <label for="plateInput" data-i18n="plateLabel">Պետհամար</label>
-      <input id="plateInput" type="text" placeholder="Օր․ 34 AA 111" />
+      <input id="plateInput" type="text" placeholder="Պետհամար" />
 
       <label for="phoneInput" data-i18n="phoneLabel">Հեռախոսահամար</label>
-      <input id="phoneInput" type="tel" placeholder="Օր․ 093 27 17 30" />
+      <input id="phoneInput" type="tel" placeholder="Հեռախոսահամար" />
 
       <button id="checkBtn" class="btn" data-i18n="checkBtn">Ստուգել</button>
       <div id="checkMsg" class="msg"></div>
@@ -125,9 +125,9 @@
       <label for="bName" data-i18n="nameLabel">Անուն</label>
       <input id="bName" type="text" placeholder="Անուն" />
       <label for="bPhone" data-i18n="phoneLabel">Հեռախոսահամար</label>
-      <input id="bPhone" type="tel" placeholder="094 00 00 00" />
-      <label for="bCar" data-i18n="carLabel">Պետհամար / Մեքենա</label>
-      <input id="bCar" type="text" placeholder="34 AA 111 · Մեքենա" />
+      <input id="bPhone" type="tel" placeholder="Հեռախոսահամար" />
+      <label for="bCar" data-i18n="carLabel">Պետհամար / Հեռախոսահամար</label>
+      <input id="bCar" type="text" placeholder="Պետհամար / Հեռախոսահամար" />
       <button id="bookBtn" class="btn" data-i18n="bookBtn">Գրանցվել</button>
       <div id="bookMsg" class="msg"></div>
     </section>
@@ -135,7 +135,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, getDoc, addDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, addDoc, collection, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCwmvzVgZI-KVdNn3zeGWW_hDm4eWfmy-k",
@@ -160,7 +160,7 @@
         checkBtn: "Ստուգել",
         bookingTitle: "Հերթագրում",
         nameLabel: "Անուն",
-        carLabel: "Պետհամար / Մեքենա",
+        carLabel: "Պետհամար / Հեռախոսահամար",
         bookBtn: "Գրանցվել"
       },
       ru: {
@@ -172,7 +172,7 @@
         checkBtn: "Проверить",
         bookingTitle: "Запись",
         nameLabel: "Имя",
-        carLabel: "Госномер / Авто",
+        carLabel: "Госномер / Телефон",
         bookBtn: "Записаться"
       },
       en: {
@@ -184,7 +184,7 @@
         checkBtn: "Check",
         bookingTitle: "Booking",
         nameLabel: "Name",
-        carLabel: "License Plate / Car",
+        carLabel: "License Plate / Phone",
         bookBtn: "Book"
       }
     };
@@ -239,13 +239,11 @@
         let foundCustomer = null;
         let foundWarranties = [];
 
-        // 1. Առաջին հերթին որոնում ենք պետհամարով
         if (plate) {
           foundCustomer = customers.find(c => normPlate(c.car).includes(plate)) || null;
           foundWarranties = warranties.filter(w => normPlate(w.car).includes(plate));
         }
 
-        // 2. Եթե պետհամարով չգտնվեց (կամ պետհամար չի գրվել), որոնում ենք հեռախոսահամարով
         if (!foundCustomer && dPhone) {
           foundCustomer = customers.find(c => {
             const docDigits = digitsOnly(c.id);
@@ -283,7 +281,7 @@
         msg.className = "msg";
         box.classList.add("show");
       } catch (e) {
-        showMsg(msg, "Սխալ՝ " + e.message, false);
+        showMsg(msg, e.message || "Ստուգման սխալ։", false);
       }
     });
 
@@ -300,7 +298,7 @@
         document.getElementById("bPhone").value = "";
         document.getElementById("bCar").value = "";
       } catch (e) {
-        showMsg(msg, "Սխալ՝ " + e.message, false);
+        showMsg(msg, e.message || "Ուղարկման սխալ։", false);
       }
     });
   </script>
