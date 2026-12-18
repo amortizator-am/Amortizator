@@ -62,11 +62,80 @@
       width: 100%; background: var(--accent); color: #fff; border: none; border-radius: 12px;
       padding: 13px 16px; font-size: 15px; font-weight: 900; cursor: pointer;
     }
-    .result-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); display: none; }
+    .result-box { margin-top: 16px; display: none; }
     .result-box.show { display: block; }
-    .dots-row { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
-    .dot { width: 18px; height: 18px; border-radius: 50%; background: #e5e7eb; }
-    .dot.filled { background: var(--accent); }
+
+    /* Բոնուսային քարտի ոճ */
+    .bonus-pass {
+      background: linear-gradient(135deg, #141414 0%, #23252a 60%, #141414 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 18px;
+      border: 1px solid rgba(255,107,0,0.45);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+    }
+    .pass-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pass-brand { display: flex; align-items: center; gap: 10px; }
+    .pass-logo {
+      width: 38px; height: 38px; border-radius: 50%; overflow: hidden;
+      border: 1px solid rgba(255,107,0,0.6); flex-shrink: 0;
+    }
+    .pass-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pass-label { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #ff9a4d; font-weight: 800; }
+    .pass-name { font-size: 18px; font-weight: 900; line-height: 1.2; }
+    .pass-car { font-size: 12.5px; color: #d1d5db; margin-top: 2px; }
+    .pass-score {
+      background: rgba(255,107,0,0.16);
+      border: 1px solid rgba(255,107,0,0.5);
+      color: #ffad6b;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 6px 11px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    .pass-slots {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+    .pass-slot {
+      height: 46px;
+      border-radius: 12px;
+      border: 1px dashed rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.35);
+    }
+    .pass-slot.filled {
+      border: 1px solid #ff9a4d;
+      background: linear-gradient(180deg, #ff7b1a 0%, #d95200 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(255,107,0,0.35);
+    }
+    .pass-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 12px;
+      color: #e5e7eb;
+      flex-wrap: wrap;
+    }
+
     .msg { margin-top: 10px; font-size: 13px; font-weight: 700; display: none; }
     .msg.ok { display: block; color: #15803d; }
     .msg.err { display: block; color: #b91c1c; }
@@ -113,10 +182,24 @@
       <div id="checkMsg" class="msg"></div>
 
       <div id="resultBox" class="result-box">
-        <div id="resName" style="font-size:17px;font-weight:900;"></div>
-        <div id="resCar" style="font-size:13px;color:var(--muted);margin-top:2px;"></div>
-        <div class="dots-row" id="resDots"></div>
-        <div id="resWarranty" style="font-size:13px;font-weight:700;color:#c2410c;margin-top:6px;"></div>
+        <div class="bonus-pass">
+          <div class="pass-top">
+            <div class="pass-brand">
+              <div class="pass-logo"><img src="./logo.jpg" alt="Logo" /></div>
+              <div>
+                <div class="pass-label">BONUS CARD</div>
+                <div id="resName" class="pass-name"></div>
+                <div id="resCar" class="pass-car"></div>
+              </div>
+            </div>
+            <div id="resScore" class="pass-score">0 / 5</div>
+          </div>
+          <div class="pass-slots" id="resSlots"></div>
+          <div class="pass-footer">
+            <span id="resWarranty"></span>
+            <span>Առնո Բաբաջանյան 72</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -151,42 +234,9 @@
     const db = getFirestore(app);
 
     const i18n = {
-      hy: {
-        addr: "Առնո Բաբաջանյան 72",
-        warrantyChip: "6 ԱՄԻՍ ԵՐԱՇԽԻՔ",
-        checkTitle: "Բոնուս և 6 ամսվա երաշխիք",
-        plateLabel: "Պետհամար",
-        phoneLabel: "Հեռախոսահամար",
-        checkBtn: "Ստուգել",
-        bookingTitle: "Հերթագրում",
-        nameLabel: "Անուն",
-        carLabel: "Պետհամար / Հեռախոսահամար",
-        bookBtn: "Գրանցվել"
-      },
-      ru: {
-        addr: "Арно Бабаджанян 72",
-        warrantyChip: "ГАРАНТИЯ 6 МЕСЯЦЕВ",
-        checkTitle: "Бонус и гарантия 6 месяцев",
-        plateLabel: "Госномер",
-        phoneLabel: "Телефон",
-        checkBtn: "Проверить",
-        bookingTitle: "Запись",
-        nameLabel: "Имя",
-        carLabel: "Госномер / Телефон",
-        bookBtn: "Записаться"
-      },
-      en: {
-        addr: "Arno Babajanyan 72",
-        warrantyChip: "6 MONTHS WARRANTY",
-        checkTitle: "Bonus & 6-Month Warranty",
-        plateLabel: "License Plate",
-        phoneLabel: "Phone Number",
-        checkBtn: "Check",
-        bookingTitle: "Booking",
-        nameLabel: "Name",
-        carLabel: "License Plate / Phone",
-        bookBtn: "Book"
-      }
+      hy: { addr: "Առնո Բաբաջանյան 72", warrantyChip: "6 ԱՄԻՍ ԵՐԱՇԽԻՔ", checkTitle: "Բոնուս և 6 ամսվա երաշխիք", plateLabel: "Պետհամար", phoneLabel: "Հեռախոսահամար", checkBtn: "Ստուգել", bookingTitle: "Հերթագրում", nameLabel: "Անուն", carLabel: "Պետհամար / Հեռախոսահամար", bookBtn: "Գրանցվել" },
+      ru: { addr: "Арно Бабаджанян 72", warrantyChip: "ГАРАНТИЯ 6 МЕСЯЦЕВ", checkTitle: "Бонус и гарантия 6 месяцев", plateLabel: "Госномер", phoneLabel: "Телефон", checkBtn: "Проверить", bookingTitle: "Запись", nameLabel: "Имя", carLabel: "Госномер / Телефон", bookBtn: "Записаться" },
+      en: { addr: "Arno Babajanyan 72", warrantyChip: "6 MONTHS WARRANTY", checkTitle: "Bonus & 6-Month Warranty", plateLabel: "License Plate", phoneLabel: "Phone Number", checkBtn: "Check", bookingTitle: "Booking", nameLabel: "Name", carLabel: "License Plate / Phone", bookBtn: "Book" }
     };
 
     let lang = "hy";
@@ -219,10 +269,7 @@
       const box = document.getElementById("resultBox");
       box.classList.remove("show");
 
-      if (!plate && !dPhone) {
-        showMsg(msg, "Մուտքագրեք պետհամարը կամ հեռախոսահամարը։", false);
-        return;
-      }
+      if (!plate && !dPhone) { showMsg(msg, "Մուտքագրեք պետհամարը կամ հեռախոսահամարը։", false); return; }
 
       try {
         const [cSnap, wSnap] = await Promise.all([
@@ -232,7 +279,6 @@
 
         const customers = [];
         cSnap.forEach(d => customers.push({ id: d.id, ...d.data() }));
-
         const warranties = [];
         wSnap.forEach(d => warranties.push({ id: d.id, ...d.data() }));
 
@@ -243,7 +289,6 @@
           foundCustomer = customers.find(c => normPlate(c.car).includes(plate)) || null;
           foundWarranties = warranties.filter(w => normPlate(w.car).includes(plate));
         }
-
         if (!foundCustomer && dPhone) {
           foundCustomer = customers.find(c => {
             const docDigits = digitsOnly(c.id);
@@ -252,55 +297,6 @@
                    (docDigits === dPhone || fieldDigits === dPhone);
           }) || null;
         }
-
         if (!foundWarranties.length && dPhone) {
           foundWarranties = warranties.filter(w => {
-            const wd = digitsOnly(w.phoneNorm || w.phone);
-            return (tPhone && wd.endsWith(tPhone)) || wd === dPhone;
-          });
-        }
-
-        if (!foundCustomer && !foundWarranties.length) {
-          showMsg(msg, "Տվյալներ չեն գտնվել։", false);
-          return;
-        }
-
-        const stamps = foundCustomer ? Math.min(5, Math.max(0, Number(foundCustomer.stamps || 0))) : 0;
-        const lastW = foundWarranties.length ? foundWarranties[foundWarranties.length - 1] : null;
-
-        document.getElementById("resName").textContent = (foundCustomer && foundCustomer.name) || rawPlate || rawPhone;
-        document.getElementById("resCar").textContent = (foundCustomer && foundCustomer.car) || (lastW && lastW.car) || "";
-        document.getElementById("resDots").innerHTML =
-          [1,2,3,4,5].map(i => `<span class="dot ${i <= stamps ? "filled" : ""}"></span>`).join("") +
-          `<span style="font-weight:800;margin-left:8px;">${stamps} / 5</span>`;
-
-        document.getElementById("resWarranty").textContent = lastW
-          ? `Երաշխիք՝ մինչև ${lastW.expiresAt || ""}`
-          : "6 ամսվա երաշխիքի գրանցում չի գտնվել։";
-
-        msg.className = "msg";
-        box.classList.add("show");
-      } catch (e) {
-        showMsg(msg, e.message || "Ստուգման սխալ։", false);
-      }
-    });
-
-    document.getElementById("bookBtn").addEventListener("click", async () => {
-      const name = document.getElementById("bName").value.trim();
-      const phone = document.getElementById("bPhone").value.trim();
-      const car = document.getElementById("bCar").value.trim();
-      const msg = document.getElementById("bookMsg");
-      if (!phone && !car) { showMsg(msg, "Մուտքագրեք հեռախոսահամարը կամ պետհամարը։", false); return; }
-      try {
-        await addDoc(collection(db, "bookings"), { name, phone, car, createdAt: serverTimestamp() });
-        showMsg(msg, "Հայտն ուղարկվեց։", true);
-        document.getElementById("bName").value = "";
-        document.getElementById("bPhone").value = "";
-        document.getElementById("bCar").value = "";
-      } catch (e) {
-        showMsg(msg, e.message || "Ուղարկման սխալ։", false);
-      }
-    });
-  </script>
-</body>
-</html>
+            const wd = digitsOnly(w.phoneNorm ||
