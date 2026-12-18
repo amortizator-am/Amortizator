@@ -69,6 +69,12 @@
       border-radius: 12px; padding: 11px 13px; font-size: 15px; margin-bottom: 10px; outline: none;
     }
     input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    .pass-wrap { position: relative; }
+    .pass-wrap input { padding-right: 44px; }
+    .pass-toggle {
+      position: absolute; right: 10px; top: 9px; border: none; background: transparent;
+      color: var(--muted); font-size: 12px; font-weight: 800; cursor: pointer; padding: 4px 6px;
+    }
     .check-row {
       display: flex; align-items: center; gap: 9px; margin: 2px 0 14px;
       font-size: 13.5px; font-weight: 700; color: #1f2937; cursor: pointer;
@@ -80,6 +86,7 @@
       background: var(--accent); color: #fff; border: none; border-radius: 12px;
       padding: 12px 16px; font-size: 14px; font-weight: 800; cursor: pointer;
     }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn-full { width: 100%; }
     .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 10px; }
     .btn-dark { background: #111827; color: #fff; }
@@ -110,11 +117,8 @@
     .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 
     .history-box {
-      margin-top: 12px;
-      background: #f9fafb;
-      border: 1px dashed #d1d5db;
-      border-radius: 12px;
-      padding: 10px 12px;
+      margin-top: 12px; background: #f9fafb; border: 1px dashed #d1d5db;
+      border-radius: 12px; padding: 10px 12px;
     }
     .history-head {
       display: flex; justify-content: space-between; align-items: center;
@@ -128,12 +132,8 @@
     .history-item:first-of-type { border-top: none; }
 
     .history-row {
-      padding: 12px 0;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      padding: 12px 0; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .history-row:first-child { border-top: none; padding-top: 0; }
     .history-price { color: #c2410c; font-weight: 900; font-size: 15px; }
@@ -147,7 +147,7 @@
 
     .panel { display: none; }
     .panel.active { display: block; }
-    .msg { margin-top: 8px; font-size: 13px; font-weight: 700; display: none; }
+    .msg { margin-top: 8px; font-size: 13px; font-weight: 700; display: none; word-break: break-word; }
     .msg.ok { display: block; color: #15803d; }
     .msg.err { display: block; color: #b91c1c; }
 
@@ -160,9 +160,10 @@
 
     nav.bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border); display: none; grid-template-columns: repeat(4, 1fr);
       padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); z-index: 40;
     }
+    nav.bottom-nav.visible { display: grid; }
     .nav-btn {
       background: transparent; border: none; color: var(--muted);
       display: flex; flex-direction: column; align-items: center; gap: 3px;
@@ -195,7 +196,7 @@
           <button class="lang-btn" data-lang="ru">RU</button>
           <button class="lang-btn" data-lang="en">EN</button>
         </div>
-        <button id="authBtn" class="lock-btn" title="Auth">🔒</button>
+        <button id="authBtn" class="lock-btn" title="Sign out">🔒</button>
       </div>
     </div>
     <div class="info-strip">
@@ -214,17 +215,19 @@
       <label for="emailInput">Email</label>
       <input id="emailInput" type="email" placeholder="example@gmail.com" autocomplete="username" />
       <label for="passInput" data-i18n="password">Գաղտնաբառ</label>
-      <input id="passInput" type="password" placeholder="••••••••" autocomplete="current-password" />
-      <button id="loginBtn" class="btn btn-full" data-i18n="loginBtn">Մուտք գործել</button>
+      <div class="pass-wrap">
+        <input id="passInput" type="password" placeholder="••••••••" autocomplete="current-password" />
+        <button id="togglePassBtn" type="button" class="pass-toggle">Ցույց</button>
+      </div>
+      <button id="loginBtn" type="button" class="btn btn-full" data-i18n="loginBtn">Մուտք գործել</button>
       <div id="loginMsg" class="msg"></div>
     </section>
 
     <div id="dashboard" style="display:none;">
-      <!-- 1. ՀԱՃԱԽՈՐԴՆԵՐ -->
       <section id="panel-customers" class="panel active">
         <h1 data-i18n="customersTitle">Հաճախորդներ</h1>
         <p class="subtitle" data-i18n="customersSub">Բոնուսային կլորակներ, վերանորոգում և 6 ամսվա երաշխիքի գրանցում</p>
-        <button id="openAddBtn" class="btn" style="margin-bottom:12px;" data-i18n="addCustomer">+ Նոր հաճախորդ</button>
+        <button id="openAddBtn" type="button" class="btn" style="margin-bottom:12px;" data-i18n="addCustomer">+ Նոր հաճախորդ</button>
         <div class="search-box">
           <span class="search-icon">🔍</span>
           <input id="searchInput" type="search" placeholder="Որոնել պետհամարով, մեքենայով, անունով կամ համարով" />
@@ -232,7 +235,6 @@
         <div id="customersList"></div>
       </section>
 
-      <!-- 2. ԵՐԱՇԽԻՔ -->
       <section id="panel-warranty" class="panel">
         <h1 data-i18n="warrantyTitle">Երաշխիք (6 ամիս)</h1>
         <p class="subtitle" data-i18n="warrantySub">Որոնիր մեքենան՝ տեսնելու երաշխիքը, երբ է արվել և ինչ գումար է վերցվել</p>
@@ -247,7 +249,7 @@
           <input id="wNote" type="text" placeholder="Օր. 2 դիմացի ամորտիզատոր" />
           <label for="wMonths" data-i18n="months">Երաշխիք (ամիս)</label>
           <input id="wMonths" type="number" value="6" min="1" max="24" />
-          <button id="saveWarrantyBtn" class="btn btn-full" data-i18n="saveWarranty">Գրանցել երաշխիք</button>
+          <button id="saveWarrantyBtn" type="button" class="btn btn-full" data-i18n="saveWarranty">Գրանցել երաշխիք</button>
           <div id="wMsg" class="msg"></div>
         </div>
         <div class="search-box">
@@ -257,7 +259,6 @@
         <div id="warrantyList"></div>
       </section>
 
-      <!-- 3. ՊԱՏՄՈՒԹՅՈՒՆ (ԲՈԼՈՐ ԱՇԽԱՏԱՆՔՆԵՐՆ ՈՒ ԳՈՒՄԱՐՆԵՐԸ) -->
       <section id="panel-history" class="panel">
         <h1 data-i18n="historyTitle">Պատմություն</h1>
         <p class="subtitle" data-i18n="historySub">Բոլոր մեքենաների գրանցված աշխատանքները, օրերն ու գումարները</p>
@@ -274,7 +275,6 @@
         </div>
       </section>
 
-      <!-- 4. ԱՐԽԻՎ (ՀԱՅՏԵՐ) -->
       <section id="panel-archive" class="panel">
         <h1 data-i18n="archiveTitle">Արխիվ</h1>
         <p class="subtitle" data-i18n="archiveSub">Հերթագրման հայտեր</p>
@@ -298,8 +298,8 @@
       <label for="mStamps" data-i18n="stamps">Բոնուս (0-5)</label>
       <input id="mStamps" type="number" min="0" max="5" value="0" />
       <div style="display:flex;gap:8px;">
-        <button id="saveCustomerBtn" class="btn btn-full" data-i18n="save">Պահպանել</button>
-        <button id="closeModalBtn" class="btn btn-light" data-i18n="cancel">Փակել</button>
+        <button id="saveCustomerBtn" type="button" class="btn btn-full" data-i18n="save">Պահպանել</button>
+        <button id="closeModalBtn" type="button" class="btn btn-light" data-i18n="cancel">Փակել</button>
       </div>
     </div>
   </div>
@@ -318,13 +318,13 @@
       </label>
       <div id="jobMsg" class="msg"></div>
       <div style="display:flex;gap:8px;margin-top:8px;">
-        <button id="saveJobBtn" class="btn btn-full">Գրանցել գումարը</button>
-        <button id="closeJobModalBtn" class="btn btn-light">Փակել</button>
+        <button id="saveJobBtn" type="button" class="btn btn-full">Գրանցել գումարը</button>
+        <button id="closeJobModalBtn" type="button" class="btn btn-light">Փակել</button>
       </div>
     </div>
   </div>
 
-  <nav class="bottom-nav">
+  <nav id="bottomNav" class="bottom-nav">
     <button class="nav-btn active" data-tab="customers">
       <span>👥</span>
       <span data-i18n="navCustomers">Հաճախորդներ</span>
@@ -393,4 +393,164 @@
         saveWarranty: "Сохранить гарантию", historyTitle: "История",
         historySub: "Все зарегистрированные работы, даты и суммы",
         archiveTitle: "Архив", archiveSub: "Заявки на запись", bookingsHeading: "Заявки на запись",
-        modalTitle: "Карта клиента", name: "Имя", stamps: "Бо
+        modalTitle: "Карта клиента", name: "Имя", stamps: "Бонус (0-5)",
+        save: "Сохранить", cancel: "Закрыть", navCustomers: "Клиенты",
+        navWarranty: "Гарантия", navHistory: "История", navArchive: "Архив",
+        registeredAt: "Регистрация: "
+      },
+      en: {
+        panelTitle: "MASTER PANEL", addr: "Arno Babajanyan 72", serviceName: "Shock Absorber Repair",
+        warrantyChip: "6 MONTHS WARRANTY", loginTitle: "Master Panel Login",
+        loginSub: "Sign in with Firebase to manage data.",
+        password: "Password", loginBtn: "Sign In", customersTitle: "Customers",
+        customersSub: "Bonus stamps, repairs & 6-month warranty tracking",
+        addCustomer: "+ New Customer", warrantyTitle: "Warranty (6 Months)",
+        warrantySub: "Search vehicle to check warranty, date & amounts paid",
+        phone: "Phone Number", car: "Car / Plate", months: "Warranty (months)",
+        saveWarranty: "Save Warranty", historyTitle: "History",
+        historySub: "All recorded jobs, dates & amounts",
+        archiveTitle: "Archive", archiveSub: "Booking requests", bookingsHeading: "Booking Requests",
+        modalTitle: "Customer Card", name: "Name", stamps: "Bonus (0-5)",
+        save: "Save", cancel: "Close", navCustomers: "Customers",
+        navWarranty: "Warranty", navHistory: "History", navArchive: "Archive",
+        registeredAt: "Registered: "
+      }
+    };
+
+    let lang = "hy";
+    let allCustomers = [];
+    let allWarranties = [];
+    let allJobs = [];
+    let activeJobCustomer = null;
+
+    const bottomNav = document.getElementById("bottomNav");
+    const loginCard = document.getElementById("loginCard");
+    const dashboard = document.getElementById("dashboard");
+    const loginMsg = document.getElementById("loginMsg");
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        lang = btn.dataset.lang;
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          if (i18n[lang][el.dataset.i18n]) el.textContent = i18n[lang][el.dataset.i18n];
+        });
+        renderCustomers();
+        renderWarranties();
+        renderHistoryAll();
+      });
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    const norm = p => (p || "").replace(/\D/g, "");
+    const tail8 = p => {
+      const d = norm(p);
+      return d.startsWith("374") && d.length > 8 ? d.slice(3) : d.slice(-8);
+    };
+    const normKey = s => (s || "").toLowerCase().replace(/[^a-z0-9\u0561-\u0587]/gi, "");
+    const showMsg = (el, text, ok) => { el.textContent = text; el.className = "msg " + (ok ? "ok" : "err"); };
+
+    const passInput = document.getElementById("passInput");
+    const togglePassBtn = document.getElementById("togglePassBtn");
+    togglePassBtn.addEventListener("click", () => {
+      const isPwd = passInput.type === "password";
+      passInput.type = isPwd ? "text" : "password";
+      togglePassBtn.textContent = isPwd ? "Թաքցնել" : "Ցույց";
+    });
+
+    function matchesQuery(q, fields) {
+      if (!q) return true;
+      const ql = q.toLowerCase();
+      const qk = normKey(q);
+      const qd = norm(q);
+      return fields.some(f => {
+        const s = String(f || "");
+        return s.toLowerCase().includes(ql) ||
+               (qk && normKey(s).includes(qk)) ||
+               (qd && norm(s).includes(qd));
+      });
+    }
+
+    function getJobsForRecord(phone, car) {
+      const t = tail8(phone);
+      const k = normKey(car);
+      return allJobs.filter(j => {
+        const jt = tail8(j.phone);
+        const jk = normKey(j.car);
+        const byPhone = t && jt && t === jt;
+        const byCar = k && jk && (jk.includes(k) || k.includes(jk));
+        return byPhone || byCar;
+      });
+    }
+
+    function formatDateTime(val) {
+      if (!val) return "—";
+      const d = typeof val?.toDate === "function" ? val.toDate() : new Date(val);
+      if (isNaN(d.getTime())) return "—";
+      const locale = lang === "ru" ? "ru-RU" : lang === "en" ? "en-GB" : "hy-AM";
+      return d.toLocaleString(locale, {
+        year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    const loginBtn = document.getElementById("loginBtn");
+    async function handleLogin() {
+      const email = document.getElementById("emailInput").value.trim();
+      const password = passInput.value;
+      loginMsg.className = "msg";
+      if (!email || !password) {
+        showMsg(loginMsg, "Մուտքագրեք Email-ը և գաղտնաբառը։", false);
+        return;
+      }
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Մուտք է լինում...";
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (e) {
+        const code = e?.code || "";
+        let text = e?.message || "Մուտքի սխալ։";
+        if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+          text = "Սխալ Email կամ գաղտնաբառ։";
+        } else if (code === "auth/invalid-email") {
+          text = "Email-ի ձևաչափը սխալ է։";
+        } else if (code === "auth/too-many-requests") {
+          text = "Չափազանց շատ փորձեր, փորձեք մի փոքր ուշ։";
+        }
+        showMsg(loginMsg, text, false);
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = i18n[lang].loginBtn;
+      }
+    }
+
+    loginBtn.addEventListener("click", handleLogin);
+    passInput.addEventListener("keydown", e => { if (e.key === "Enter") handleLogin(); });
+
+    document.getElementById("authBtn").addEventListener("click", async () => {
+      if (auth.currentUser) {
+        await signOut(auth);
+      }
+    });
+
+    onAuthStateChanged(auth, user => {
+      const loggedIn = Boolean(user);
+      loginCard.style.display = loggedIn ? "none" : "block";
+      dashboard.style.display = loggedIn ? "block" : "none";
+      bottomNav.classList.toggle("visible", loggedIn);
+      document.getElementById("authBtn").textContent = loggedIn ? "🔓" : "🔒";
+      if (loggedIn) {
+        loginMsg.className = "msg";
+        loadAll();
+      }
+    });
+
+    const modal = document.getElementById("customerModal");
+    document.getElementById
